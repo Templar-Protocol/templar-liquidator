@@ -221,10 +221,17 @@ Bump every `rev =` together in one change, never one alone.
 
 ## Workflow
 
-1. Branch → PR against `main`.
-2. CI must be green: fmt, clippy, unit tests, docs, `cargo-deny`, Docker
+1. Check open PRs (including drafts) first with
+   `gh pr list --state open --limit 100 --json number,title,author,isDraft,headRefName,baseRefName`
+   (and in `Templar-Protocol/contracts`, `Templar-Protocol/templar-liquidator-infra`,
+   or `Templar-Protocol/templar-backend` when touching shared interfaces; fall
+   back to `git fetch --prune && git branch -r` if `gh` is unavailable). Stop
+   and coordinate if an open or draft PR already covers the same change or
+   retires code you are editing.
+2. Branch → PR against `main`.
+3. CI must be green: fmt, clippy, unit tests, docs, `cargo-deny`, Docker
    build.
-3. Releases are tags `vX.Y.Z`, which publish a GHCR image and a GitHub
+4. Releases are tags `vX.Y.Z`, which publish a GHCR image and a GitHub
    Release.
 
 ## Where things live

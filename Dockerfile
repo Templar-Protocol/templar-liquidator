@@ -75,7 +75,7 @@ RUN cargo build --locked --release --bin liquidator
 # above. To refresh deliberately:
 #   docker buildx imagetools inspect debian:bookworm-slim
 # and update both the tag and the digest below together.
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # ca-certificates: TLS to NEAR RPC / oracle / notification endpoints.
 # libssl3:         runtime counterpart of the builder's libssl-dev.
